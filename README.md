@@ -70,8 +70,7 @@ The codebase contains a proper state-and-event architecture:
 - `StockEvent` – user actions on stocks
 - `StockDialog` – Compose dialog for stock operations (not wired to Activities)
 
-**Current Gap:** The Activities call Room DAOs directly, bypassing these ViewModels. The next step is to wire Activities to use the ViewModels instead.
-
+**Current state:** `AccountViewerActivity` goes through `AccountViewModel` (wired 2026-10-16). `AccountEditorActivity` and the stock screens still call Room DAOs directly; wiring those is the next step.
 ## Activities
 
 | Activity | Purpose |
@@ -93,8 +92,7 @@ Room with Kotlin Symbol Processing (KSP). Entities and DAOs are in `room/` packa
 
 AccountScreen.kt, Compose dialogs (AddAccountDialog, StockDialog), and theme definitions in `ui/theme/` are part of an unfinished Compose migration. None of these are currently referenced by Activities.
 
-If you plan to finish the migration, wire Activities to use the ViewModels in `screen/` instead of calling DAOs directly, then replace setContentView with setContent and integrate the Compose dialogs.
-
+If you plan to finish the migration, wire the remaining Activities to the ViewModels in `screen/` as `AccountViewerActivity` already is, then replace setContentView with setContent and integrate the Compose dialogs.
 ## Building
 
 ```bash
@@ -147,7 +145,8 @@ To run:
 
 ## Next Steps
 
-- Wire Activities to use ViewModels instead of calling DAOs directly
+- Wire `AccountEditorActivity` and the stock screens to their ViewModels (`AccountViewerActivity` done 2026-10-16)
+- Run the app on a device — the wiring builds with `assembleDebug` but has not been run
 - Integrate Compose dialogs (AddAccountDialog, StockDialog) into Activities or convert to custom views
 - Complete the Compose migration by replacing setContentView with setContent
 - Add unit and instrumented tests for business logic and Room queries
